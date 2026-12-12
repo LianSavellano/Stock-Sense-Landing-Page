@@ -1,0 +1,273 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Vet Inventory</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Landing page for Vet Inventory, a stock management web app for small veterinary clinics in the Philippines. Shows expiry and low-stock alerts, QR scanning, restock forecasts, pricing of PHP 1,000 per clinic per month, and a way to request a demo. Similar to a SaaS product page for clinic inventory software.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout concept: clinic shelf-label look. Calm green-ink ground, one teal accent, traffic-light colors reserved for stock status. */
+:root{
+  --bg:#F2F6F4; --surface:#FFFFFF; --ink:#12302B; --muted:#4F6A64; --line:#D5E1DC;
+  --accent:#0E7A6B; --accent-ink:#FFFFFF; --accent-soft:#DDF0EB;
+  --crit:#B83A2B; --crit-soft:#F9E3DF; --warn:#8A5700; --warn-soft:#FBEBCB; --ok:#1B703F; --ok-soft:#DCF1E3;
+  --display:"Space Grotesk","Inter",system-ui,sans-serif; --text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1917; --surface:#13241F; --ink:#E6F1EE; --muted:#9DB7B0; --line:#27403A;
+    --accent:#3FC3AC; --accent-ink:#06211C; --accent-soft:#16372F;
+    --crit:#FF8D7B; --crit-soft:#3A1E1A; --warn:#F0B64D; --warn-soft:#3A2A0C; --ok:#6FD39A; --ok-soft:#14331F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1917; --surface:#13241F; --ink:#E6F1EE; --muted:#9DB7B0; --line:#27403A;
+  --accent:#3FC3AC; --accent-ink:#06211C; --accent-soft:#16372F;
+  --crit:#FF8D7B; --crit-soft:#3A1E1A; --warn:#F0B64D; --warn-soft:#3A2A0C; --ok:#6FD39A; --ok-soft:#14331F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);padding-block:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin-inline:auto}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font:600 15px var(--text);text-decoration:none;border:1.5px solid var(--accent);cursor:pointer;min-height:44px}
+.btn-primary{background:var(--accent);color:var(--accent-ink)}
+.btn-ghost{background:transparent;color:var(--accent)}
+.btn:hover{filter:brightness(1.07)}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px var(--display);color:var(--ink);text-decoration:none}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.nav a.link{color:var(--muted);text-decoration:none;font-weight:500;font-size:15px}
+.nav a.link:hover{color:var(--ink)}
+@media (max-width:640px){.nav a.link{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:48px 64px}
+.eyebrow{display:inline-block;font:600 12px var(--text);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:700}
+.hero .sub{font-size:18px;color:var(--muted);margin-top:20px;max-width:34em}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.stage{font-size:14px;color:var(--muted);margin-top:18px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-block:28px 48px}}
+
+/* sample alerts card */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.panel-head h3{font-size:16px}
+.tag{font:600 11px var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:10px;margin-top:8px;min-width:0}
+.alert b{display:block;font-size:14.5px}
+.alert span.d{display:block;font-size:13px;opacity:.85}
+.alert .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:currentColor}
+.a-crit{background:var(--crit-soft);color:var(--crit)}
+.a-warn{background:var(--warn-soft);color:var(--warn)}
+.alert > div{color:var(--ink);min-width:0}
+.pill{display:inline-block;font:600 12px var(--text);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.p-crit{background:var(--crit-soft);color:var(--crit)}
+.p-warn{background:var(--warn-soft);color:var(--warn)}
+.p-ok{background:var(--ok-soft);color:var(--ok)}
+
+/* sections */
+section{padding-block:56px}
+.sec-head{max-width:40em;margin-bottom:32px}
+.sec-head h2{font-size:clamp(26px,3.6vw,38px)}
+.sec-head p{color:var(--muted);margin-top:12px;font-size:17px}
+.problems{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.problems .panel p{font-size:17px;font-weight:500}
+.problems .panel small{display:block;color:var(--muted);margin-top:8px;font-size:14px}
+@media (max-width:760px){.problems{grid-template-columns:1fr}}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.step .n{font:700 14px var(--display);color:var(--accent);background:var(--accent-soft);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
+.step h3{font-size:20px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:15.5px}
+.qr{width:64px;height:64px;margin-top:16px;display:grid;grid-template-columns:repeat(9,1fr);gap:1px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.qr i{background:transparent}.qr i.on{background:#12302B}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.feat h3{font-size:18px;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:15px}
+@media (max-width:900px){.feat{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.feat{grid-template-columns:1fr}}
+
+.fc{margin-top:28px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+th{text-align:left;font:600 12px var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+.price{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.price .panel{padding:28px}
+.amt{font:700 clamp(40px,6vw,56px) var(--display);letter-spacing:-.02em}
+.amt small{font:500 16px var(--text);color:var(--muted);letter-spacing:0}
+.price ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.price li{padding-left:26px;position:relative;font-size:15.5px}
+.price li::before{content:"";position:absolute;left:2px;top:8px;width:12px;height:7px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+@media (max-width:820px){.price{grid-template-columns:1fr;gap:20px}}
+
+.demo{background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:clamp(24px,5vw,48px);display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+.demo h2{font-size:clamp(26px,3.6vw,38px)}
+.demo p{margin-top:12px;opacity:.92;font-size:17px}
+.mail{background:var(--surface);color:var(--ink);border-radius:14px;padding:20px;min-width:0}
+.mail .l{font:600 12px var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.mail .addr{font:600 20px var(--display);margin:8px 0 14px;word-break:break-all;user-select:all}
+.mail .row{display:flex;gap:10px;flex-wrap:wrap}
+.mail .btn-ghost{color:var(--accent);border-color:var(--line)}
+.mail .btn-primary{background:var(--accent);color:var(--accent-ink)}
+#copied{font-size:13px;color:var(--ok);margin-top:10px;min-height:1.2em}
+@media (max-width:820px){.demo{grid-template-columns:1fr}}
+
+footer{padding-block:36px 48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:56px}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Vet Inventory home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M8 12.5 16 8l8 4.5v7L16 24l-8-4.5z" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linejoin="round"/><path d="M8 12.5 16 17l8-4.5M16 17v7" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linejoin="round"/></svg>
+      Vet Inventory
+    </a>
+    <nav class="nav" aria-label="Page sections">
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="#features">Features</a>
+      <a class="link" href="#pricing">Pricing</a>
+      <a class="btn btn-primary" href="#demo">Request a demo</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">For small vet clinics in the Philippines</span>
+        <h1>Never run out of vaccines. Never throw away expired stock.</h1>
+        <p class="sub">Vet Inventory helps small veterinary clinics avoid stock shortages and expiry losses with automatic alerts, phone QR scanning, and reorder forecasts. Built for vet clinics and priced for small clinics at ₱1,000 per month.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#demo">Request a 15-minute demo</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <p class="stage">Working prototype. We are looking for small clinics to try it.</p>
+      </div>
+
+      <div class="panel" role="img" aria-label="Sample stock alerts: rabies vaccine low, flea and tick drops out of stock, distemper vaccine expiring in 7 days">
+        <div class="panel-head"><h3>Alerts today</h3><span class="tag">Sample data</span></div>
+        <div class="alert a-crit"><span class="dot"></span><div><b>Flea &amp; tick drops</b><span class="d">Out of stock</span></div></div>
+        <div class="alert a-crit"><span class="dot"></span><div><b>Canine distemper vaccine</b><span class="d">Expires in 7 days</span></div></div>
+        <div class="alert a-warn"><span class="dot"></span><div><b>Rabies vaccine</b><span class="d">Low stock: 12 vials left, reorder at 15</span></div></div>
+        <div class="alert a-warn"><span class="dot"></span><div><b>Amoxicillin 250 mg</b><span class="d">Expires in 30 days</span></div></div>
+      </div>
+    </div>
+
+    <section aria-labelledby="prob" style="padding-top:8px">
+      <div class="sec-head"><h2 id="prob">The shelf is full, but not of what you need</h2></div>
+      <div class="problems">
+        <div class="panel"><p>A pet needs a vaccine and the clinic has run out.</p><small>Treatment gets delayed.</small></div>
+        <div class="panel"><p>Another box sits at the back until it expires.</p><small>The clinic pays for stock it can't use.</small></div>
+        <div class="panel"><p>Counts live in a notebook or an Excel file.</p><small>Nothing warns you in time.</small></div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-h">
+      <div class="sec-head"><h2 id="how-h">From shelf to reorder in three steps</h2></div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Label</h3><p>Add each product with its expiry date and reorder level, then print a QR sticker for it.</p><div class="qr" id="qr" aria-hidden="true"></div></div>
+        <div class="step"><div class="n">2</div><h3>Scan</h3><p>Staff scan the sticker with a phone camera or a barcode scanner to record stock in or stock out.</p></div>
+        <div class="step"><div class="n">3</div><h3>Act</h3><p>Vet Inventory flags what is low or expiring and suggests how much to reorder.</p></div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="feat-h">
+      <div class="sec-head"><h2 id="feat-h">Made for how clinics handle medicines</h2><p>Every item records what a vet clinic actually tracks, not just a count.</p></div>
+      <div class="feat">
+        <article><h3>Expiry and low-stock alerts</h3><p>Warnings for low stock, out of stock, items expiring in 30 or 7 days, and items already expired.</p></article>
+        <article><h3>Vet product records</h3><p>Expiry date, dosage, species, brand, medicine category, and supplier saved for every item.</p></article>
+        <article><h3>QR stickers and scanning</h3><p>Print a label per product and record stock in or out with a phone camera or barcode scanner.</p></article>
+        <article><h3>Restock forecast</h3><p>Uses the last 30 days of usage to show days of stock left, a suggested reorder quantity, and the estimated cost in pesos.</p></article>
+        <article><h3>Roles for your team</h3><p>Admin, Inventory Manager, and Staff accounts. Staff record stock while managers see alerts and reports.</p></article>
+        <article><h3>Records and reports</h3><p>Every movement is saved with a reference number. Charts show stock by category, inventory value, and the last 14 days.</p></article>
+      </div>
+
+      <div class="panel fc">
+        <div class="panel-head"><h3>Restock forecast</h3><span class="tag">Sample data</span></div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Product</th><th>In stock</th><th>Used per day</th><th>Days left</th><th>Status</th><th>Suggested reorder</th></tr></thead>
+            <tbody>
+              <tr><td>Rabies vaccine (vial)</td><td>12</td><td>2</td><td>6</td><td><span class="pill p-crit">Critical</span></td><td>48</td></tr>
+              <tr><td>Amoxicillin 250 mg (box)</td><td>28</td><td>2</td><td>14</td><td><span class="pill p-warn">Warning</span></td><td>32</td></tr>
+              <tr><td>Deworming tablets (box)</td><td>90</td><td>3</td><td>30</td><td><span class="pill p-ok">Healthy</span></td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Critical means 7 days of stock or less, warning means 14 days or less. Suggested reorder tops stock up to 30 days of average use.</p>
+      </div>
+    </section>
+
+    <section id="pricing" aria-labelledby="pr-h">
+      <div class="price">
+        <div class="sec-head" style="margin:0"><h2 id="pr-h">One simple price for small clinics</h2><p>No per-vet fees and no all-in-one system you don't need. Early-access pricing may change as we learn from clinics.</p></div>
+        <div class="panel">
+          <div class="amt">₱1,000 <small>per clinic, per month</small></div>
+          <p style="color:var(--muted);margin-top:6px">First month free for early clinics.</p>
+          <ul>
+            <li>Alerts, QR scanning, restock forecast, and reports</li>
+            <li>Admin, Inventory Manager, and Staff accounts</li>
+            <li>Setup and staff training from our team</li>
+            <li>Support replies within one business day</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" aria-labelledby="demo-h" style="padding-block:24px 0">
+      <div class="demo">
+        <div>
+          <h2 id="demo-h">Want to see it on your own medicines?</h2>
+          <p>Email us your clinic name and a good time. We will do a 15-minute demo at your clinic.</p>
+        </div>
+        <div class="mail">
+          <div class="l">Email</div>
+          <div class="addr" id="addr">Stock_Sense@gmail.com</div>
+          <div class="row">
+            <button class="btn btn-primary" id="copy" type="button">Copy email</button>
+            <a class="btn btn-ghost" href="mailto:Stock_Sense@gmail.com?subject=Vet%20Inventory%20demo%20request">Open in email app</a>
+          </div>
+          <div id="copied" role="status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Vet Inventory by Team StockSense, Philippines</span>
+    <span>Prototype. Sample data shown on this page is for illustration.</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // decorative QR-style sticker (not scannable)
+  var rows=["111010111","101011101","111001111","000110010","110101101","001010100","111011011","101000101","111010111"];
+  var qr=document.getElementById("qr");
+  if(qr){rows.forEach(function(r){for(var i=0;i<r.length;i++){var c=document.createElement("i");if(r[i]==="1")c.className="on";qr.appendChild(c);}});}
+  var btn=document.getElementById("copy"),msg=document.getElementById("copied"),addr=document.getElementById("addr");
+  if(btn){btn.addEventListener("click",function(){
+    var t=addr.textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents(addr);var s=window.getSelection();s.removeAllRanges();s.addRange(r);msg.textContent="Press Ctrl+C or long-press to copy.";}
+    try{navigator.clipboard.writeText(t).then(function(){msg.textContent="Copied.";},sel);}catch(e){sel();}
+  });}
+})();
+</script>
+
+</body></html>
